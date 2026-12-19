@@ -1,0 +1,589 @@
+/* ==========================================
+   01. VARIABLES Y CONFIGURACION GENERAL
+========================================== */
+
+:root {
+    --color-fondo: #0B0B0B;
+    --color-secundario: #111827;
+    --color-verde: #00FF66;
+    --color-texto: #E5E7EB;
+    --color-texto-secundario: #9CA3AF;
+    --color-borde: #1F2937;
+}
+
+/* REINICIO GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: Arial, sans-serif;
+}
+
+
+/* ==========================================
+   02. ENCABEZADO
+========================================== */
+
+.header {
+    width: 100%;
+    background-color: var(--color-fondo);
+    border-bottom: 1px solid var(--color-borde);
+}
+
+
+/* ==========================================
+   03. BARRA DE NAVEGACION
+========================================== */
+
+.navbar {
+    max-width: 1400px;
+    min-height: 75px;
+    margin: 0 auto;
+    padding: 0 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+
+/* ==========================================
+   04. LOGOTIPO
+========================================== */
+
+.logo {
+    color: var(--color-verde);
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   05. MENU DE NAVEGACION
+========================================== */
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    list-style: none;
+}
+
+.nav-menu a {
+    position: relative;
+    padding: 10px 0;
+
+    color: var(--color-texto);
+    text-decoration: none;
+    font-size: 13px;
+
+    transition: color 0.3s ease;
+}
+
+/* EFECTO HOVER */
+
+.nav-menu a:hover {
+    color: var(--color-verde);
+}
+
+/* ENLACE ACTIVO */
+
+.nav-menu a.active {
+    color: var(--color-verde);
+}
+
+/* LINEA VERDE DEL ENLACE ACTIVO */
+
+.nav-menu a.active::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background-color: var(--color-verde);
+
+    box-shadow: 0 0 10px var(--color-verde);
+    border-radius: 5px;
+}
+
+
+/* ==========================================
+   06. REDES SOCIALES Y BOTON CV
+========================================== */
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* ICONOS DE REDES */
+
+.nav-actions>a:not(.btn-cv) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--color-texto);
+
+    font-size: 20px;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+/* EFECTO HOVER */
+
+.nav-actions>a:not(.btn-cv):hover {
+    color: var(--color-verde);
+
+    transform: translateY(-3px);
+
+    filter: drop-shadow(0 0 7px var(--color-verde));
+}
+
+/* BOTON DESCARGAR CV */
+
+.nav-actions .btn-cv {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    border: 1px solid var(--color-verde);
+
+    padding: 10px 16px;
+    border-radius: 7px;
+
+    color: var(--color-verde);
+
+    text-decoration: none;
+    font-size: 13px;
+
+    transition: all 0.3s ease;
+}
+
+.nav-actions .btn-cv:hover {
+    background-color: var(--color-verde);
+    color: #000000;
+
+    box-shadow: 0 0 15px var(--color-verde);
+}
+
+/* ==========================================
+   07. MENU MOVIL
+========================================== */
+
+.menu-toggle {
+    display: none;
+}
+
+
+/* ==========================================
+   08. HERO - PRESENTACION PRINCIPAL
+========================================== */
+
+.hero {
+    position: relative;
+
+    width: 100%;
+    max-width: 1600px;
+    min-height: 520px;
+
+    margin: 0 auto;
+    padding: 60px 40px;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+
+/* ==========================================
+   09. CONTENIDO IZQUIERDO DEL HERO
+========================================== */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 55%;
+    max-width: 650px;
+}
+
+/* SALUDO */
+
+.hero-greeting {
+    color: var(--color-verde);
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* NOMBRE PRINCIPAL */
+
+.hero-content h1 {
+    font-size: clamp(32px, 4vw, 55px);
+    line-height: 1.1;
+
+    margin: 15px 0;
+
+    font-weight: 900;
+}
+
+/* SEGUNDO NOMBRE */
+
+.hero-content h1 span {
+    display: block;
+    font-size: clamp(22px, 2.5vw, 34px);
+}
+
+/* PROFESION */
+
+.hero-content h2 {
+    color: var(--color-verde);
+    font-size: 22px;
+
+    margin-bottom: 20px;
+}
+
+/* DESCRIPCION */
+
+.hero-content p {
+    color: var(--color-texto-secundario);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   10. BOTONES DEL HERO
+========================================== */
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+
+    margin-top: 25px;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+
+    padding: 13px 24px;
+
+    border-radius: 7px;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    transition: all 0.3s ease;
+}
+
+/* BOTON PRINCIPAL */
+
+.btn-primary {
+    background-color: var(--color-verde);
+    color: #000000;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0 20px var(--color-verde);
+    transform: translateY(-3px);
+}
+
+/* BOTON SECUNDARIO */
+
+.btn-secondary {
+    border: 1px solid var(--color-verde);
+    color: var(--color-texto);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-verde);
+    color: #000000;
+}
+
+
+/* ==========================================
+   11. IMAGEN DEL HERO
+========================================== */
+
+.hero-image {
+    position: absolute;
+
+    top: 0;
+    right: 0;
+
+    width: 65%;
+    height: 100%;
+
+    z-index: 1;
+}
+
+/* IMAGEN */
+
+.hero-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+/* DEGRADADO DE INTEGRACION */
+
+.hero-image::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(to right,
+            #0B0B0B 0%,
+            rgba(11, 11, 11, 0.85) 10%,
+            rgba(11, 11, 11, 0.2) 55%,
+            transparent 100%);
+}
+
+/* ==========================================
+   12. TARJETAS DE CARACTERISTICAS
+========================================== */
+
+.features {
+    width: 100%;
+    max-width: 1600px;
+
+    margin: 0 auto;
+    padding: 20px 30px;
+
+    display: grid;
+
+    /* Cuatro columnas del mismo tamaño */
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 15px;
+}
+
+
+/* TARJETA INDIVIDUAL */
+
+.feature-card {
+    min-height: 90px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    padding: 15px;
+
+    background-color: var(--color-secundario);
+
+    border: 1px solid var(--color-borde);
+    border-radius: 9px;
+
+    transition: all 0.3s ease;
+}
+
+
+/* ICONOS */
+
+.feature-icon {
+    color: var(--color-verde);
+    font-size: 27px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: all 0.3s ease;
+}
+
+
+/* TEXTOS */
+
+.feature-text h3 {
+    color: var(--color-texto);
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.feature-text p {
+    color: var(--color-texto-secundario);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+
+/* EFECTO AL PASAR EL CURSOR */
+
+.feature-card:hover {
+    border-color: var(--color-verde);
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 0 15px rgba(0, 255, 102, 0.12);
+}
+
+.feature-card:hover .feature-icon {
+    filter: drop-shadow(0 0 7px var(--color-verde));
+}
+
+/* ==========================================
+   13. SECCION DE TECNOLOGIAS
+========================================== */
+
+.technologies {
+    width: 100%;
+    max-width: 1600px;
+
+    margin: 0 auto;
+    padding: 35px 30px;
+}
+
+
+/* ENCABEZADO DE SECCION */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.section-number {
+    color: var(--color-verde);
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.section-heading h2 {
+    color: var(--color-texto);
+    font-size: 20px;
+}
+
+.section-heading p {
+    color: var(--color-texto-secundario);
+    font-size: 12px;
+}
+
+
+/* GRID DE TECNOLOGIAS */
+
+.technology-grid {
+    display: grid;
+
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+
+/* TARJETAS */
+
+.technology-card {
+    min-width: 0;
+
+    padding: 18px 12px;
+
+    background-color: var(--color-secundario);
+
+    border: 1px solid var(--color-borde);
+    border-radius: 9px;
+
+    transition: all 0.3s ease;
+}
+
+.technology-card:hover {
+    border-color: var(--color-verde);
+
+    box-shadow: 0 0 15px rgba(0, 255, 102, 0.10);
+
+    transform: translateY(-3px);
+}
+
+
+/* TITULO DE CADA TARJETA */
+
+.technology-card h3 {
+    color: var(--color-texto);
+
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+
+/* LISTA DE TECNOLOGIAS */
+
+.technology-list {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+
+/* ELEMENTO INDIVIDUAL */
+
+.technology-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 8px;
+
+    min-width: 40px;
+    flex: 1;
+}
+
+
+/* ICONOS TECNOLOGICOS */
+
+.technology-item i {
+    font-size: 30px;
+
+    transition: transform 0.3s ease;
+}
+
+.technology-item:hover i {
+    transform: scale(1.2);
+}
+
+
+/* NOMBRES */
+
+.technology-item span {
+    color: var(--color-texto-secundario);
+
+    font-size: 10px;
+    text-align: center;
+}
+
+
